@@ -14,24 +14,28 @@ const team = [
     role: 'AI Developer',
     initials: 'AA',
     image: '/Alasti.jpeg',
+    linkedin: 'https://www.linkedin.com/in/amirreza-alasti-61450b1aa/',
   },
   {
     name: 'Efe Erdal',
     role: 'AI Developer',
     initials: 'EE',
     image: '/Efe.jpeg',
+    linkedin: 'https://www.linkedin.com/in/efe-erdal-30b51224b/',
   },
   {
     name: 'Niloufar Ghandeharioun',
     role: 'AI Interaction Designer',
     initials: 'NG',
     image: '/Niloufar.jpeg',
+    linkedin: 'https://www.linkedin.com/in/niloufar-ghandeharioun-b8ab4a2a2/',
   },
   {
     name: 'Jannur Bakhyt',
     role: 'Domain Expert',
     initials: 'JB',
     image: '/Jannur.jpg',
+    linkedin: 'https://www.linkedin.com/in/jannur-b-7325371a1/',
   },
 ] as const
 
@@ -49,26 +53,36 @@ const architectureSteps = [
   {
     step: '01',
     title: 'Ingest',
+    insight:
+      'Raw global feeds become structured, comparable signals—so later stages reason over facts, not noise.',
     text: 'Market & news analysis: normalize feeds, score sentiment, and tag entities across asset classes.',
   },
   {
     step: '02',
     title: 'Fuse',
+    insight:
+      'Today’s tape is read next to macro events and historical analogs—so every signal is grounded in context.',
     text: 'Cross-reference tape, macro events, and historical analogs via RAG-backed memory.',
   },
   {
     step: '03',
     title: 'Agents',
+    insight:
+      'Specialist agents collaborate and challenge each other—complex cases get a structured brief, not a single guess.',
     text: 'Multi-agent OS routes tasks—specialists debate edge cases and produce a consensus brief.',
   },
   {
     step: '04',
     title: 'Human',
+    insight:
+      'Models propose; you decide—review the story, the risk, and confidence before anything is committed.',
     text: 'Human-in-the-loop: review narrative, risk, and model confidence before commitment.',
   },
   {
     step: '05',
     title: 'Trade params',
+    insight:
+      'The pipeline ends in concrete numbers—entry, exits, and stop—bounded by the strategy rules you defined.',
     text: 'Output entry price, exit targets, and stop loss aligned to your strategy constraints.',
   },
 ] as const
@@ -178,6 +192,14 @@ function ArrowRight() {
   return (
     <svg className="h-5 w-5 shrink-0 text-cyan-400/60" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
     </svg>
   )
 }
@@ -446,6 +468,16 @@ export default function App() {
                     </div>
                     <p className="mt-5 text-lg font-semibold text-white">{m.name}</p>
                     <p className="mt-1 text-sm text-cyan-400/80">{m.role}</p>
+                    <a
+                      href={m.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition duration-300 hover:border-cyan-500/35 hover:bg-cyan-500/10 hover:text-cyan-200"
+                      aria-label={`${m.name} on LinkedIn`}
+                    >
+                      <LinkedInIcon className="h-4 w-4 shrink-0 text-cyan-400/90" />
+                      LinkedIn
+                    </a>
                   </div>
                 </Reveal>
               ))}
