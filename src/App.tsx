@@ -23,7 +23,7 @@ const team = [
   },
   {
     name: 'Niloufar Ghandeharioun',
-    role: 'UI/UX Designer',
+    role: 'AI Interaction Designer',
     initials: 'NG',
     image: '/Niloufar.jpeg',
   },
