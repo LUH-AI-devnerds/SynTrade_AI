@@ -1,0 +1,242 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-surface-0: #05080f;
+  --color-surface-1: #0c1220;
+  --color-surface-2: #121a2e;
+  --color-accent: #22d3ee;
+  --color-accent-dim: rgba(34, 211, 238, 0.12);
+  --color-accent-glow: rgba(34, 211, 238, 0.35);
+  --color-violet: #a78bfa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply m-0 min-h-svh bg-surface-0 font-sans text-slate-300 antialiased;
+  }
+}
+
+/* —— Motion: scroll reveal —— */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 1.15rem, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* —— Hero entrance (load) —— */
+.hero-stagger > * {
+  opacity: 0;
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-stagger > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.hero-stagger > *:nth-child(2) {
+  animation-delay: 0.11s;
+}
+.hero-stagger > *:nth-child(3) {
+  animation-delay: 0.17s;
+}
+.hero-stagger > *:nth-child(4) {
+  animation-delay: 0.23s;
+}
+.hero-stagger > *:nth-child(5) {
+  animation-delay: 0.3s;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.35rem, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* —— Ambient background —— */
+@keyframes grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 64px 64px;
+  }
+}
+
+.animate-grid-drift {
+  animation: grid-drift 90s linear infinite;
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.03);
+  }
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 8s ease-in-out infinite;
+}
+
+@keyframes float-orb-a {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(12%, -8%) rotate(8deg);
+  }
+  66% {
+    transform: translate(-8%, 10%) rotate(-6deg);
+  }
+}
+
+@keyframes float-orb-b {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate(-14%, 12%) rotate(-10deg);
+  }
+  70% {
+    transform: translate(10%, -6%) rotate(6deg);
+  }
+}
+
+.animate-float-orb-a {
+  animation: float-orb-a 22s ease-in-out infinite;
+}
+
+.animate-float-orb-b {
+  animation: float-orb-b 28s ease-in-out infinite;
+}
+
+/* —— Header —— */
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.65rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-header-in {
+  animation: header-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* —— Accent line under hero headline —— */
+@keyframes sheen {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.hero-sheen {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.35) 45%,
+    rgba(167, 139, 250, 0.4) 55%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: sheen 4.5s ease-in-out infinite;
+}
+
+/* —— Architecture connector pulse (desktop) —— */
+@keyframes flow-line {
+  0% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+.animate-flow-hint {
+  animation: flow-line 3.2s ease-in-out infinite;
+}
+
+/* —— CTA subtle glow on primary buttons —— */
+@keyframes btn-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(34, 211, 238, 0.25),
+      0 10px 25px -5px rgba(34, 211, 238, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 24px 2px rgba(34, 211, 238, 0.2),
+      0 12px 28px -4px rgba(34, 211, 238, 0.28);
+  }
+}
+
+.animate-btn-glow {
+  animation: btn-glow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .hero-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .animate-grid-drift,
+  .animate-glow-breathe,
+  .animate-float-orb-a,
+  .animate-float-orb-b,
+  .animate-header-in,
+  .hero-sheen,
+  .animate-flow-hint,
+  .animate-btn-glow {
+    animation: none !important;
+  }
+
+  .animate-grid-drift {
+    background-position: 0 0 !important;
+  }
+}
